@@ -43,6 +43,11 @@ protocol EstimatedVehicleJourney {
 		array<RecordedCallRecord> recordedCalls = [];
 		array<EstimatedCallRecord> estimatedCalls = [];
 		boolean? isCompleteStopSequence;
+		/** xsd:duration, e.g. PT5M or -PT1M */
+		string? delay = null;
+		array<string> trainNumbers = [];
+		array<JourneyPartInfoRecord> journeyParts = [];
+		array<JourneyRelationRecord> journeyRelations = [];
 	}
 
 	record SimpleContactRecord {
@@ -83,6 +88,7 @@ protocol EstimatedVehicleJourney {
 		array<StopAssignmentRecord> departureStopAssignments = [];
 		array<VehicleOccupancyRecord> recordedDepartureOccupancies = [];
 		array<PassengerCapacityRecord> recordedDepartureCapacities = [];
+		array<TranslatedStringRecord> callNotes = [];
 		//map<string> extensions;
 	}
 
@@ -116,6 +122,9 @@ protocol EstimatedVehicleJourney {
 		array<StopAssignmentRecord> departureStopAssignments = [];
 		array<VehicleOccupancyRecord> expectedDepartureOccupancies = [];
 		array<PassengerCapacityRecord> expectedDepartureCapacities = [];
+		array<TranslatedStringRecord> callNotes = [];
+		boolean? arrivalPredictionUnknown = null;
+		boolean? departurePredictionUnknown = null;
 		//map<string> extensions = [];
 	}
 
@@ -157,5 +166,46 @@ protocol EstimatedVehicleJourney {
 	record StopAssignmentRecord {
 		string? aimedQuayRef;
 		string? expectedQuayRef;
+		string? actualQuayRef = null;
+		array<TranslatedStringRecord> aimedQuayNames = [];
+		array<TranslatedStringRecord> expectedQuayNames = [];
+		array<TranslatedStringRecord> actualQuayNames = [];
+	}
+
+	record JourneyPartInfoRecord {
+		string? journeyPartRef = null;
+		string? trainNumberRef = null;
+		string? operatorRef = null;
+		string? compoundTrainRef = null;
+		string? fromStopPointRef = null;
+		string? toStopPointRef = null;
+		string? startTime = null;
+		string? endTime = null;
+	}
+
+	record RelatedCallRecord {
+		string? stopPointRef = null;
+		int? order = null;
+		array<TranslatedStringRecord> stopPointNames = [];
+		string? aimedDepartureTime = null;
+		string? aimedArrivalTime = null;
+	}
+
+	record RelatedJourneyRecord {
+		FramedVehicleJourneyRefRecord? framedVehicleJourneyRef = null;
+		string? lineRef = null;
+		string? trainNumberRef = null;
+		string? operatorRef = null;
+		string? participantRef = null;
+		RelatedCallRecord? callInfo = null;
+		array<JourneyPartInfoRecord> journeyParts = [];
+	}
+
+	record JourneyRelationRecord {
+		/** Value from JourneyRelationTypeEnum */
+		string? journeyRelationType = null;
+		RelatedCallRecord? callInfo = null;
+		array<JourneyPartInfoRecord> journeyParts = [];
+		array<RelatedJourneyRecord> relatedJourneys = [];
 	}
 }
