@@ -6,14 +6,19 @@ protocol PtSituationElement {
 
 	record PtSituationElementRecord {
 		string? creationTime;
+		/** Value from ifopt CountryRef, e.g. at */
+		string? countryRef = null;
 		string? participantRef;
 		string? situationNumber;
 		int? version;
+		array<RelatedSituationRecord> references = [];
 		SourceRecord? source;
 		string? versionedAtTime;
 		/** Value from WorkflowStatusEnum */
 		string? progress;
 		array<ValidityPeriodRecord> validityPeriods = [];
+		/** Value from AlertCauseEnum */
+		string? alertCause = null;
 		string? undefinedReason;
 		/** Value from SeverityEnum */
 		string? severity;
@@ -32,7 +37,23 @@ protocol PtSituationElement {
 	}
 
 	record ConsequenceRecord {
-		AdviceRecord advice;
+		AdviceRecord? advice = null;
+		/** Value from ServiceConditionEnum */
+		array<string> conditions = [];
+	}
+
+	record RelatedSituationRecord {
+		string? creationTime = null;
+		/** Value from ifopt CountryRef, e.g. at */
+		string? countryRef = null;
+		string? participantRef = null;
+		string? situationNumber = null;
+		/** Value from ifopt CountryRef, e.g. at */
+		string? updateCountryRef = null;
+		string? updateParticipantRef = null;
+		string? externalReference = null;
+		/** Value from RelatedToEnum */
+		string? relatedAs = null;
 	}
 
 	record AdviceRecord {
@@ -150,6 +171,7 @@ protocol PtSituationElement {
 		array<string> datedVehicleJourneyRefs = [];
 		AffectedOperatorRecord? operator;
 		string? lineRef;
+		array<string> trainNumbers = [];
 		array<AffectedRouteRecord> routes = [];
 		string? originAimedDepartureTime;
 	}
@@ -168,5 +190,6 @@ protocol PtSituationElement {
 	record SourceRecord {
 		/** Value from SourceTypeEnum */
 		string? sourceType;
+		TranslatedStringRecord? name = null;
 	}
 }
